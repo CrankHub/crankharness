@@ -87,6 +87,11 @@ harness's and come with it; a project does not provide them. `for-rob/` and `FOR
 created by the first finished issue, so their absence is not a contract failure. Rulesets and the GitHub App are
 owner-side setup (ROB-398, ROB-399), checked by the daemon at run time, not here.
 
+A skill set or plugin installed on a machine (ROB-572; the Game Studios set is the first) is not part of the harness
+either, whatever process it brings with it: it changes no stage, gate, definition of done or verdict, and nothing
+in this repository is built with it. A project that lets its workers consult one says where and how in its own
+`AGENTS.md`.
+
 ## Contract 2: proposed, not yet checked
 
 Rob's direction of Nov 14, 2026 (`COMPLETION.md`) adds a fifth part and several keys. They are read by people and
