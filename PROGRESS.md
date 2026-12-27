@@ -13,11 +13,15 @@ setting, a refused hook worked around, a step done by hand. Rob's own interventi
 | # | Issue | Worker model | Cycles | First-pass verdict | Interventions (what was changed or said) | What each became | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | CMD-21 (project-cmd): harvest the engine from CrankMagic by script | claude-opus-5-5 (tier A asks claude-fable-5-2) | 7 in two attempts: 5 (stopped), then 2 | Gate FAIL (attempt 1). First evaluator verdict NEEDS_WORK, then PASS. | 1. Dispatch never gave the evaluator the issue or the test results. 2. The tier A model needs a newer Claude Code; ran Opus 5.5. 3. The same gate failure looked new each cycle (test timings), in dispatch and in the Stop hook. 4. Dispatch does not push on a stop; pushed and opened the PR by hand. 5. **Rob** widened CMD-21's Touches to the project's gate, so the worker could fix its secret scan. 6. A resumed run would have failed on the PR already open. 7. The evaluator's Touches check refused folders written as `engine/` and the worker's `for-rob/` file. 8. The PR body was 815 KB, over GitHub's limit; set by hand. | 1. A test. 2. Nothing yet (follow-up A). 3. Two tests. 4. Nothing yet (follow-up B). 5. A CI check: the worker's fix to the project's secret scan, which now also catches a key shape it missed. 6. A test. 7. Two tests. 8. A test. | [project-cmd#15](https://github.com/CrankHub/project-cmd/pull/15) (merged Nov 20) |
-| 2 | CMD-62 (project-cmd): three candidate looks for the world, one chosen | Codex, gpt-6.1-sol (its config default; the project's GPT tiers are unset). Judged by Claude. | 1 | NEEDS_WORK (Rob, Nov 21: the recheck counts). The run's own PASS came from an evaluator whose Touches check was not running. | 1. `--provider gpt` was refused: the project says gpt, the harness said codex. 2. The evaluator would have judged Codex's work with Codex; the project asks for Claude. 3. The dispatch could not read Codex's output (no summary, turns or usage). 4. Main moved during the run (CMD-33 merged), and the PR body showed CMD-33's files as deleted here. Body corrected by hand. 5. The evaluator's Touches check had silently never run, in this dispatch or in dispatch 1: it read Touches only as a list, and both issues write it on one line. Fixed, and the evaluator run again by hand. | 1. A test. 2. A test (closes follow-up F). 3. A test. 4. A test. 5. A test. | [project-cmd#31](https://github.com/CrankHub/project-cmd/pull/31) (draft; Rob merges) |
-| 3 | CMD-86 (project-cmd): `tools/qa`: close the three remaining ways a commit can hide a skipped test | claude-opus-5-5 (tier A asks claude-fable-5-2; Claude Code 2.1.282 cannot run it). Judged by Codex. | 3 in two attempts: 1 (stopped before the verdict), then 2 more on resume | NEEDS_WORK (cycle 1's work, judged on resume), then NEEDS_WORK, then PASS. | 1. The dispatch and the hooks read only `WORKFLOW.md`'s 90 minutes; the issue asks for 150. 2. A set-aside issue (no `agent-ready`, on purpose) was refused. 3. The dry run leased `tests/qa/approved-exceptions.json`, the one file the issue forbids, from a "Not `x`" line beside the Touches list. 4. The tier A model needs a newer Claude Code; ran Opus 5.5. 5. After the worker's 134-minute cycle and a passing gate, the evaluator read no acceptance criteria (CMD-86 numbers them) and the run stopped unjudged. Fixed, then resumed so the worker did not run again. | 1. Two tests. 2. A test (`--ready-note`). 3. A test. 4. Nothing yet (follow-up A). 5. Three tests (numbered lists; the dry run refuses criteria the evaluator cannot read; `--resume`). | [project-cmd#41](https://github.com/CrankHub/project-cmd/pull/41) (draft; Rob merges) |
+| 2 | CMD-62 (project-cmd): three candidate looks for the world, one chosen | Codex, gpt-6.1-sol (its config default; the project's GPT tiers are unset). Judged by Claude. | 1 | NEEDS_WORK (Rob, Nov 21: the recheck counts). The run's own PASS came from an evaluator whose Touches check was not running. | 1. `--provider gpt` was refused: the project says gpt, the harness said codex. 2. The evaluator would have judged Codex's work with Codex; the project asks for Claude. 3. The dispatch could not read Codex's output (no summary, turns or usage). 4. Main moved during the run (CMD-33 merged), and the PR body showed CMD-33's files as deleted here. Body corrected by hand. 5. The evaluator's Touches check had silently never run, in this dispatch or in dispatch 1: it read Touches only as a list, and both issues write it on one line. Fixed, and the evaluator run again by hand. | 1. A test. 2. A test (closes follow-up F). 3. A test. 4. A test. 5. A test. | [project-cmd#31](https://github.com/CrankHub/project-cmd/pull/31) (merged Nov 22) |
+| 3 | CMD-86 (project-cmd): `tools/qa`: close the three remaining ways a commit can hide a skipped test | claude-opus-5-5 (tier A asks claude-fable-5-2; Claude Code 2.1.282 cannot run it). Judged by Codex. | 3 in two attempts: 1 (stopped before the verdict), then 2 more on resume | NEEDS_WORK (cycle 1's work, judged on resume), then NEEDS_WORK, then PASS. | 1. The dispatch and the hooks read only `WORKFLOW.md`'s 90 minutes; the issue asks for 150. 2. A set-aside issue (no `agent-ready`, on purpose) was refused. 3. The dry run leased `tests/qa/approved-exceptions.json`, the one file the issue forbids, from a "Not `x`" line beside the Touches list. 4. The tier A model needs a newer Claude Code; ran Opus 5.5. 5. After the worker's 134-minute cycle and a passing gate, the evaluator read no acceptance criteria (CMD-86 numbers them) and the run stopped unjudged. Fixed, then resumed so the worker did not run again. | 1. Two tests. 2. A test (`--ready-note`). 3. A test. 4. Nothing yet (follow-up A). 5. Three tests (numbered lists; the dry run refuses criteria the evaluator cannot read; `--resume`). | [project-cmd#41](https://github.com/CrankHub/project-cmd/pull/41) (merged Nov 26) |
+| 4 | CMD-9 (project-cmd): the figure record schema, a validator and four worked examples | Codex, gpt-6.1-sol (its config default; the project's GPT tiers are unset). Judged by Claude. | 1 | NEEDS_WORK (the project's own judge, Dec 3). The run's evaluator said PASS, but the worker's two hand-back pages were untrue. The code met all five criteria. | 1. Before the run: nothing asked the worker for the project's hand-back pages (dispatch 3 merged without them). 2. Codex's sandbox refused the commit and parts of the gate, so the worker handed back STOPPED. The dispatch then committed the work and the gate passed, and the pages stayed wrong. 3. **Rob** had a Claude worker correct the two pages, outside the harness; the project's judge passed them on its third round. | 1. Three tests (closes follow-ups D and L). 2. Three tests. 3. Nothing yet (follow-up M). | [project-cmd#43](https://github.com/CrankHub/project-cmd/pull/43) (merged Dec 3) |
 
-First-pass PASS rate so far: 0 of 3. Interventions: 18, one by Rob. Turned into a rule: 15 of 18 (tests in this
-repository, plus one CI check in the project). Three are follow-ups (A twice, B).
+First-pass PASS rate so far: 0 of 4. Interventions: 21, two by Rob. Turned into a rule: 17 of 21 (tests in this
+repository, plus one CI check in the project). Four are follow-ups (A twice, B, M).
+
+Dispatch 4 is counted the way Rob ruled on dispatch 2: when a later check finds what the run's evaluator missed, the
+later verdict counts.
 
 ## Dispatch 1: CMD-21, Nov 18 and 19, 2026
 
@@ -115,6 +119,30 @@ repository, plus one CI check in the project). Three are follow-ups (A twice, B)
     three cycles at most.
   - Check each seam on the real issue text before a long run. The dry run now does this for the criteria.
 
+## Dispatch 4: CMD-9, Nov 26, 2026
+
+- **Why this issue:** the second issue project-cmd's orchestrator set aside for the harness. Rob gave the go on
+  Nov 25. It ran on GPT to keep the mix of providers.
+- **Before the run:** the prompt, the dry run and a check now ask for the project's hand-back pages, and the hooks
+  and the evaluator let the worker write them (intervention 1).
+- **Command:** `node dispatch/dispatch.mjs --repo <project-cmd> --issue CMD-9 --issue-file <issue file> --provider gpt --ready-note "<who set it aside>"`,
+  after a `--dry-run`.
+- **The run (48 minutes, 1 cycle):** Codex worked for 34 minutes in 79 steps. The gate passed in 13 minutes, Claude's
+  evaluator said PASS, and the draft PR opened with both hand-back pages in it.
+- **What was wrong with it:** the worker could not commit inside its sandbox, and its own gate run failed there. It
+  said so in both pages, truthfully at the time. The dispatch then committed the work and the gate passed, so the pages
+  were untrue by the time the PR opened.
+- **The fix, not yet used on a real issue:** the prompt tells a Codex worker what its sandbox cannot do, a hand-back
+  page that opens with STOPPED goes back to the worker when the gate passes, and `--feedback <file>` gives a rerun a
+  person's note. A rerun on CMD-9 was prepared but never started.
+- **What happened instead:** on Dec 2 and 3 the project's own judge said NEEDS_WORK twice, both times on the pages
+  (the first time also because its own gate run hit an unrelated failure), and PASS once a Claude worker had corrected
+  them. Merged on Dec 3.
+- **What the run showed about the harness:**
+  - The evaluator passed a branch whose own pages said the work was stopped and the gate had failed (follow-up M).
+  - Codex's sandbox stays closed to the project's git folder on purpose: hooks and config in it run outside the sandbox.
+  - Only `--resume` keeps an earlier run's records (follow-up N).
+
 ## Follow-ups the dispatches found
 
 - **A. The model tier.** Dispatch does not read `providers.<name>.tiers` from `WORKFLOW.md`, and it does not check
@@ -125,10 +153,8 @@ repository, plus one CI check in the project). Three are follow-ups (A twice, B)
   PR with the stop reason in its body.
 - **C. A blocked signal.** A worker that cannot go on should be able to say so (a line in its progress file, or a
   marker file), and dispatch should stop at once instead of running it again.
-- **D. The worker's own files.** The hooks and the evaluator allow `PROGRESS.md`, `for-rob/**` and new tests
-  outside Touches. A project's hand-back file is the worker's too. Either both read a list of the worker's own
-  files from `WORKFLOW.md`, or the issue template puts them in Touches. Dispatch 2 hit it: the recheck failed
-  CMD-62 on `handback/CMD-62.md`.
+- **D. The worker's own files.** Done in dispatch 4: `handback/**` is the worker's own, beside `for-rob/**`, in the
+  hooks and in the evaluator's Touches check. It is not part of the Touches.
 - **E. Temp-folder writes from Bash.** Check the `outside-touches` rule against MSYS-style paths (`/c/Users/...`)
   under the OS temp folder.
 - **F. The evaluator's provider.** Done in dispatch 2: dispatch follows `WORKFLOW.md` `providers.evaluate`, and
@@ -146,14 +172,21 @@ repository, plus one CI check in the project). Three are follow-ups (A twice, B)
   the evaluator reads it as evidence.
 - **K. The turn count.** `claude -p` reports the turns of its last stretch only. Count turns from the hooks' log,
   or drop the turn cap for Claude workers and rely on wall time.
-- **L. The project's hand-back files.** The prompt should name the files the project's `AGENTS.md` asks of a
-  finishing worker (`for-rob/<KEY>.md`, `handback/<KEY>.md`), and the dispatch should note when they are missing.
-  This joins follow-up D.
+- **L. The project's hand-back files.** Done in dispatch 4: the prompt names them, and a cycle without them goes back
+  to the worker.
+- **M. Untrue hand-back pages.** The evaluator judges the code against the issue and does not check what the hand-back
+  pages say. Dispatch now catches a page that opens with STOPPED, and nothing else. Proposed: the evaluator reads the
+  pages against the gate output and the head commit.
+- **N. Records of a rerun.** A rerun without `--resume` writes over the earlier run's files. With `--resume`, every file
+  in the run folder moves to `attempt-<n>/`, including an issue file kept there, which the evaluator then cannot find.
+  Until this is fixed, keep the issue file outside the run folder. Proposed: always set the earlier run aside, and copy
+  the issue file into the run.
 
-## Next dispatches (4 to 10)
+## Next dispatches (5 to 10)
 
-Not started: Rob chooses. CMD-9, the orchestrator's second set-aside issue, waits for Rob's go.
+Paused. Rob froze project-cmd on Dec 11, 2026, and deferred the harness work the same day (ROB-631). Nothing is
+dispatched until Rob says so. No issue is set aside for the harness.
 
 ## Risk list proposal
 
-None from dispatches 1 to 3.
+None from dispatches 1 to 4.
